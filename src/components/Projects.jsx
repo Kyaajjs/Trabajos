@@ -16,20 +16,7 @@ const Projects = () => {
         {projectData.map((project) => (
           <div key={project.id} className="project-card">
             
-            {/* 🌟 LÓGICA PARA MOSTRAR LA IMAGEN 🌟 */}
-            {project.img ? (
-                // Si la propiedad 'img' existe, renderiza la imagen
-                <img 
-                    src={project.img} 
-                    alt={`Captura del proyecto ${project.title}`} 
-                    className="project-image"
-                />
-            ) : (
-                // Si no hay imagen, muestra el placeholder
-                <div className="project-image-placeholder">
-                    <span>{project.title} - Imagen Pendiente</span>
-                </div>
-            )}
+            
             
             <h3>{project.title}</h3>
             <p>{project.description}</p>
