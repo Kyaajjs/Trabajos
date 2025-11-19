@@ -1,0 +1,56 @@
+# .github/workflows/static.yml (O el nombre que haya creado GitHub)
+name: Deploy Vite/React Portfolio to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build: # Paso 1: Construir el proyecto
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      # 🌟 PASO CRUCIAL 1: Instalar Node.js 🌟
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Usa la versión LTS, como 20
+
+      # 🌟 PASO CRUCIAL 2: Instalar dependencias y Compilar (Build) 🌟
+      - name: Install dependencies and build
+        run: |
+          npm install
+          npm run build
+        
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        
+      # Subir la carpeta de salida (dist) en lugar de todo el repositorio ('.')
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # 🚨 ¡CAMBIO CLAVE! Sube solo la carpeta 'dist'
+          path: './dist' 
+
+  deploy: # Paso 2: Desplegar el artefacto compilado
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
