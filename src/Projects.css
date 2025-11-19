@@ -1,0 +1,84 @@
+/* Estilos para la sección Projects */
+.projects-container {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-subtitle {
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.projects-grid {
+    display: grid;
+    /* Crea una cuadrícula de 1 o 2 columnas en pantallas pequeñas, y 3 en grandes */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Estilos para la Tarjeta de Proyecto */
+.project-card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* Pequeño efecto al pasar el mouse */
+}
+
+.project-image-placeholder {
+    height: 150px;
+    background-color: #333;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+.tech-stack {
+    margin: 15px 0;
+}
+
+.tech-tag {
+    display: inline-block;
+    background-color: #007bff30; /* Azul principal con transparencia */
+    color: var(--primary-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-size: 0.85em;
+}
+
+.card-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.card-links a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-live {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-repo {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-live:hover, .btn-repo:hover {
+    opacity: 0.8;
+}
